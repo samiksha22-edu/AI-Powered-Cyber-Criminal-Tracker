@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Cyber Criminal Tracker</title>
+<style>
+body{background:#FAF6EF; font-family:Arial; text-align:center}
+.card{background:white; padding:20px; margin:20px auto; width:400px; border-radius:15px; box-shadow:0 0 10px #ddd; border-left:5px solid #C9A227}
+button{background:#C9A227; color:white; padding:10px 20px; border:none; border-radius:8px}
+input{padding:8px; margin:5px; width:90%}
+</style>
+</head>
+<body>
+<h1>🕵️ AI-Powered Cyber Criminal Tracker</h1>
+<div class="card">
+<form action="/check" method="POST">
+<input name="number" placeholder="Enter Mobile Number" required><br>
+<input name="reports" placeholder="Report Count eg. 42" required><br>
+<input name="upis" placeholder="UPI Count eg. 5" required><br>
+<input name="locs" placeholder="Location Changes eg. 8" required><br>
+<input name="link" placeholder="Paste Suspicious Link"><br>
+<button>Check with AI</button>
+</form>
+</div>
+{% if risk %}
+<div class="card">
+<h2>🚨 AI Risk Score: {{score}}/100 - {{risk}} RISK</h2>
+<p>Confidence: {{confidence}}%</p>
+<p>Link Verdict: {{link_verdict}}</p>
+<p>Location: {{anomaly}}</p>
+</div>
+{% endif %}
+</body>
+</html>
